@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MindSprint - Adaptive Quiz Engine</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="CSS/style.css">
+
+</head>
+<body>
+<div class="app">
+
+  <header>
+    <div class="logo">Mind<span>Sprint</span></div>
+    <div class="header-right">
+      <div class="kbd-hint">
+        <span class="kbd">←→</span> navigate &nbsp;
+        <span class="kbd">1-4</span> select &nbsp;
+        <span class="kbd">↵</span> confirm
+      </div>
+    </div>
+  </header>
+
+  <!-- START SCREEN -->
+  <div class="screen active" id="screen-start">
+    <div class="start-hero">
+      <div class="start-eyebrow"> Adaptive Quiz Engine v2.0</div>
+      <h1 class="start-title">TRAIN YOUR<br><span class="highlight">MIND.</span></h1>
+      <p class="start-sub">Pick a category, set your difficulty, and test what you know. Every answer is tracked.</p>
+    </div>
+
+    <div class="section-label"> Select Category</div>
+    <div class="category-grid" id="category-grid"></div>
+
+    <div class="section-label"> Difficulty Level</div>
+    <div class="diff-row" id="diff-row">
+      <button class="diff-pill selected" data-diff="all">ALL</button>
+      <button class="diff-pill" data-diff="easy">EASY</button>
+      <button class="diff-pill" data-diff="medium">MEDIUM</button>
+      <button class="diff-pill" data-diff="hard">HARD</button>
+    </div>
+
+    <button class="btn-primary" id="btn-start" disabled>START SPRINT →</button>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div class="screen" id="screen-quiz">
+    <div class="quiz-topbar">
+      <span class="q-counter" id="q-counter"></span>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="timer-badge" id="timer-badge">20</div>
+    </div>
+
+    <div class="score-strip">
+      <div class="score-item pos"><strong id="s-correct">0</strong>CORRECT</div>
+      <div class="score-item neg"><strong id="s-wrong">0</strong>WRONG</div>
+      <div class="score-item acc"><strong id="s-acc">—</strong>ACCURACY</div>
+      <div class="score-item"><strong id="s-score">0</strong>SCORE</div>
+    </div>
+
+    <div class="question-card" id="question-card">
+      <div class="diff-tag" id="diff-tag">MEDIUM</div>
+      <div class="question-text" id="question-text"></div>
+    </div>
+
+    <div class="options-grid" id="options-grid"></div>
+    <div class="feedback-bar" id="feedback-bar"></div>
+
+    <div class="nav-row">
+      <button class="btn-ghost" id="btn-prev">← PREV</button>
+      <button class="btn-next" id="btn-next">NEXT →</button>
+    </div>
+  </div>
+
+  <!-- RESULTS SCREEN -->
+  <div class="screen" id="screen-results">
+    <div class="results-wrap">
+      <div class="badge-ring" id="badge-ring">
+        <div class="badge-pct" id="badge-pct">0%</div>
+        <div class="badge-label">SCORE</div>
+      </div>
+
+      <div class="result-title" id="result-title">GREAT WORK</div>
+      <div class="result-sub" id="result-sub">You've completed the sprint.</div>
+
+      <div class="result-stats">
+        <div class="stat-col">
+          <span class="stat-num" style="color:var(--correct)" id="rs-correct">0</span>
+          <span class="stat-lbl">CORRECT</span>
+        </div>
+        <div class="stat-col">
+          <span class="stat-num" style="color:var(--wrong)" id="rs-wrong">0</span>
+          <span class="stat-lbl">WRONG</span>
+        </div>
+        <div class="stat-col">
+          <span class="stat-num" style="color:var(--muted)" id="rs-skip">0</span>
+          <span class="stat-lbl">SKIPPED</span>
+        </div>
+        <div class="stat-col">
+          <span class="stat-num" style="color:var(--accent)" id="rs-time">0s</span>
+          <span class="stat-lbl">AVG TIME</span>
+        </div>
+      </div>
+
+      <div class="review-list" id="review-list"></div>
+
+      <div class="result-actions">
+        <button class="btn-primary" id="btn-restart">SPRINT AGAIN →</button>
+        <button class="btn-outline" id="btn-home">← CHANGE CATEGORY</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="JS/script.js"></script>
+
+</body>
+</html>
